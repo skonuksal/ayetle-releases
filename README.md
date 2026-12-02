@@ -15,4 +15,4 @@ Bu depo, **Ayetle** (çevrimdışı Kur’an-ı Kerim okuma desteği) Android uy
 
 ## Gizlilik
 
-Ayetle tamamen çevrimdışı çalışır; hesap, takipçi veya reklam içermez.
+Temel okuma çevrimdışı çalışır. Ayetle hesap, takipçi veya reklam içermez. Güncel Android önizlemesinde isteğe bağlı tilâvet, çevrimiçi kelime sesi ve ses indirmeleri için internet kullanılır. İndirilen sûreler ve uygulamayla gelen rehber sesleri çevrimdışı dinlenebilir. [Gizlilik politikası](https://skonuksal.github.io/ayetle-privacy/)
