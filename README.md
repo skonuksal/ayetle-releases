@@ -1,6 +1,6 @@
-# Ayetle — Android APK Sürümleri
+# Okunak — Android APK Sürümleri
 
-Bu depo, **Ayetle** (çevrimdışı Kur’an-ı Kerim okuma desteği) Android uygulamasının resmi APK dağıtım kanalıdır. Uygulamanın kaynak kodu gizlidir; burada yalnızca derlenmiş APK sürümleri yayınlanır.
+Bu depo, **Okunak** (çevrimdışı Kur’an-ı Kerim okuma desteği) Android uygulamasının APK dağıtım kanalıdır. Uygulamanın kaynak kodu gizlidir; burada yalnızca derlenmiş APK sürümleri yayınlanır.
 
 ## İndirme
 
@@ -10,9 +10,11 @@ Bu depo, **Ayetle** (çevrimdışı Kur’an-ı Kerim okuma desteği) Android uy
      ```
      https://github.com/skonuksal/ayetle-releases
      ```
-  2. Kararlı sürüm (`com.ayetle.app`) için ek ayar gerekmeden **Ekle (Add)** deyin.
-  3. Test önizlemelerini (`com.ayetle.app.preview` — **Ayetle Önizleme**) takip etmek için eklerken **Ön sürümleri dahil et (Include prereleases)** seçeneğini açın. Önizleme paketi kararlı sürümün yanına ayrı uygulama olarak kurulur.
+  2. Kararlı sürüm (`com.okunak.app`) için ek ayar gerekmeden **Ekle (Add)** deyin.
+  3. Test önizlemelerini (`com.okunak.app.preview` — **Okunak · Önizleme**) takip etmek için eklerken **Ön sürümleri dahil et (Include prereleases)** seçeneğini açın. Önizleme paketi kararlı sürümün yanına ayrı uygulama olarak kurulur.
+
+Eski `com.ayetle.app` ve `com.ayetle.app.preview` kurulumları yeni paketin üzerine güncellenmez. Önizlemeyi yeniden eklemen gerekir.
 
 ## Gizlilik
 
-Ayetle tamamen çevrimdışı çalışır; hesap, takipçi veya reklam içermez.
+Okunak hesap, takipçi veya reklam içermez. Okuma metni ve tercihlerin cihazında durur. Tilâvet açıldığında ses, seçilen istek için Quran.com ve QuranCDN’e gider.
