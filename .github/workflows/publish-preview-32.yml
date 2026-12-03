@@ -1,0 +1,22 @@
+name: Publish Okunak Preview 32
+on:
+  push:
+    branches: ['publish/okunak-preview-32']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify APK and publish preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check preview32.sha256
+          gh release create v1.6.0-preview.32 ayetle-v1.6.0-preview.32.apk \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false \
+            --title 'Okunak Önizleme v1.6.0-preview.32' --notes-file preview32-notes.md
