@@ -1,0 +1,28 @@
+name: Publish Obtainium preview 35
+on:
+  push:
+    branches: ['publish/okunak-preview-35']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish the signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check preview35.sha256
+          tag=v1.6.0-preview.35
+          file=ayetle-v1.6.0-preview.35.apk
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft > /dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease --latest=false \
+              --title 'Satır Aralı Kur’an-ı Kerim · Önizleme 35' --notes-file preview35-notes.md
+          fi
+          test "$(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq '.isDraft')" = true
+          gh release upload "$tag" "$file" --repo "$GITHUB_REPOSITORY"
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false

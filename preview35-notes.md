@@ -5,3 +5,5 @@
 - Fetih 48:25'te **en yebluğa** ve **men yeşâ** dahil, tek ses aralığında gelen yedi bağlı ifade artık birlikte vurgulanıyor.
 
 Android paket kimliği `com.okunak.app.preview`. Sürüm kodu `58`. Obtainium'da **Ön sürümleri dahil et** seçeneğiyle güncellenir.
+
+APK SHA-256 `8a404fe7295781a55beae8593107d69fc42a1ea8bd4b781b8b702c61dc4a4481`
