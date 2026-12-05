@@ -1,0 +1,22 @@
+name: Publish Obtainium preview 36
+on:
+  push:
+    branches: ['publish/okunak-preview-36']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish the signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check preview36.sha256
+          gh release create v1.6.0-preview.36 ayetle-v1.6.0-preview.36.apk \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false \
+            --title 'Satır Aralı Kur’an-ı Kerim · Önizleme 36' --notes-file preview36-notes.md
