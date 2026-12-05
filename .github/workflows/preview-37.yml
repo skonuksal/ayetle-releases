@@ -1,0 +1,22 @@
+name: Publish Obtainium preview 37
+on:
+  push:
+    branches: ['publish/okunak-preview-37']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify and publish the preview APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          sha256sum --check preview37.sha256
+          gh release create v1.6.0-preview.37 ayetle-v1.6.0-preview.37.apk --verify-tag --prerelease --latest=false --title 'Satır Aralı Kur’an-ı Kerim · Önizleme 37' --notes-file preview37-notes.md
