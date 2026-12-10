@@ -1,0 +1,24 @@
+name: Publish Obtainium preview 50
+on:
+  push:
+    branches: ['publish/okunak-preview-50']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish the signed preview APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=ayetle-v1.6.0-preview.50.apk
+          tag=v1.6.0-preview.50
+          sha256sum --check preview50.sha256
+          gh release create "$tag" "$file" --repo "$GITHUB_REPOSITORY" \
+            --target 79df5e7dea656e27a884f2a8f003e55adce06cd2 --prerelease --latest=false \
+            --title 'Satır Aralı Kur’an-ı Kerim · Önizleme 50' --notes-file preview50-notes.md
